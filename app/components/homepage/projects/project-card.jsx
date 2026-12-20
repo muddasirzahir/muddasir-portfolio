@@ -1,6 +1,8 @@
 // @flow strict
 
 import * as React from 'react';
+import Link from 'next/link';
+import { BsGithub } from 'react-icons/bs';
 
 function ProjectCard({ project }) {
 
@@ -26,30 +28,30 @@ function ProjectCard({ project }) {
             <span className="mr-2 text-pink-500">const</span>
             <span className="mr-2 text-white">project</span>
             <span className="mr-2 text-pink-500">=</span>
-            <span className="text-gray-400">{'{'}</span>
+            <span className="text-gray-400">{`{`'"'"'`}</span>
           </div>
           <div>
             <span className="ml-4 lg:ml-8 mr-2 text-white">name:</span>
-            <span className="text-gray-400">{`'`}</span>
+            <span className="text-gray-400">{`'"'"'`}</span>
             <span className="text-amber-300">{project.name}</span>
-            <span className="text-gray-400">{`',`}</span>
+            <span className="text-gray-400">{`'"'"'`,"}</span>
           </div>
 
           <div className="ml-4 lg:ml-8 mr-2">
             <span className=" text-white">tools:</span>
-            <span className="text-gray-400">{` ['`}</span>
+            <span className="text-gray-400">{` [`'"'"'`}</span>
             {
               project.tools.map((tag, i) => (
                 <React.Fragment key={i}>
                   <span className="text-amber-300">{tag}</span>
                   {
                     project.tools?.length - 1 !== i &&
-                    <span className="text-gray-400">{`', '`}</span>
+                    <span className="text-gray-400">{`'"'"'`, '"'"'`}</span>
                   }
                 </React.Fragment>
               ))
             }
-            <span className="text-gray-400">{"],"}</span>
+            <span className="text-gray-400">{"] ,'"}</span>
           </div>
           <div>
             <span className="ml-4 lg:ml-8 mr-2 text-white">myRole:</span>
@@ -64,6 +66,18 @@ function ProjectCard({ project }) {
           <div><span className="text-gray-400">{`};`}</span></div>
         </code>
       </div>
+      {project.code && (
+        <div className="px-4 lg:px-8 pb-4 lg:pb-6">
+          <Link
+            href={project.code}
+            target="_blank"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#16f2b3] text-[#16f2b3] text-sm font-medium hover:bg-[#16f2b3] hover:text-[#0d1224] transition-all duration-300 no-underline"
+          >
+            <BsGithub size={16} />
+            View on GitHub
+          </Link>
+        </div>
+      )}
     </div>
   );
 };
