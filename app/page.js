@@ -10,6 +10,7 @@ import Skills from "./components/homepage/skills";
 
 async function getData() {
   try {
+    if (!personalData.devUsername) return [];
     const res = await fetch(`https://dev.to/api/articles?username=${personalData.devUsername}`, { signal: AbortSignal.timeout(8000) })
 
     if (!res.ok) {
